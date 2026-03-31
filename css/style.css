@@ -1,0 +1,356 @@
+/* ============================================================
+   style.css — Ludothèque
+   Layout global : sidebar sombre + contenu blanc
+   Accent : indigo #6366f1
+   ============================================================ */
+
+/* ---- Variables ---- */
+:root {
+    --sidebar-bg    : #18181b;
+    --sidebar-width : 240px;
+    --accent        : #6366f1;
+    --accent-hover  : #4f46e5;
+    --text-light    : #a1a1aa;
+    --border-color  : #27272a;
+    --content-bg    : #f4f4f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--content-bg);
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================================
+   PAGE DE CONNEXION
+   ============================================================ */
+body.login-page {
+    background-color: var(--sidebar-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header i {
+    font-size: 2.5rem;
+    color: var(--accent);
+}
+
+.login-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0.5rem 0 0.25rem;
+    color: #18181b;
+}
+
+.login-header p {
+    color: #71717a;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Bouton principal */
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 500;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+/* ============================================================
+   LAYOUT PRINCIPAL (dashboard + autres pages)
+   Sidebar fixe à gauche + contenu à droite
+   ============================================================ */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-brand i {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.sidebar-brand span {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0;
+    overflow-y: auto;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1.25rem;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-left: 3px solid transparent;
+    transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: #ffffff;
+    background-color: rgba(99, 102, 241, 0.12);
+    border-left-color: var(--accent);
+}
+
+.sidebar-nav a i {
+    font-size: 1rem;
+    width: 18px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.sidebar-footer .user-info {
+    margin-bottom: 0.75rem;
+}
+
+.sidebar-footer .user-info strong {
+    display: block;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.sidebar-footer .badge-role {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: var(--accent);
+    color: #fff;
+}
+
+/* ---- Zone de contenu ---- */
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    padding: 2rem;
+    min-height: 100vh;
+    background-color: #fff;
+}
+
+.page-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e4e4e7;
+}
+
+.page-header h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #18181b;
+    margin: 0 0 0.25rem;
+}
+
+.page-header p {
+    color: #71717a;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* ---- Topbar mobile (burger) ---- */
+.topbar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--sidebar-bg);
+    padding: 0.75rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+.topbar-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.topbar-brand i {
+    color: var(--accent);
+}
+
+#btnBurger {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* Overlay pour fermer la sidebar sur mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 99;
+}
+
+/* ============================================================
+   TABLEAUX
+   ============================================================ */
+.table thead th {
+    background-color: #f4f4f5;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #71717a;
+    border-bottom: 2px solid #e4e4e7;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+    color: #3f3f46;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f9f9fb;
+}
+
+/* ============================================================
+   CARTES / STATS
+   ============================================================ */
+.stat-card {
+    background: #fff;
+    border: 1px solid #e4e4e7;
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-card .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: rgba(99, 102, 241, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.stat-card .stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #18181b;
+    line-height: 1;
+}
+
+.stat-card .stat-label {
+    font-size: 0.8rem;
+    color: #71717a;
+    margin-top: 0.2rem;
+}
+
+/* ============================================================
+   BADGES STATUT
+   ============================================================ */
+.badge-disponible  { background-color: #22c55e; }
+.badge-prete       { background-color: #f59e0b; }
+.badge-hors-service{ background-color: #ef4444; }
+.badge-reparation  { background-color: #3b82f6; }
+.badge-incomplet   { background-color: #8b5cf6; }
+
+/* ============================================================
+   RESPONSIVE — Mobile
+   ============================================================ */
+@media (max-width: 768px) {
+    .topbar {
+        display: flex;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}

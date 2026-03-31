@@ -1,0 +1,12 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Dossier de documentation interne
+docs/
+
+# PDFs du cours
+*.pdf
+
+# Uploads (photos des jeux/sites)
+uploads/
